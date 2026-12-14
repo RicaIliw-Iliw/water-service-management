@@ -126,8 +126,6 @@ Example validation error:
 
 ## Screenshots
 
-## Screenshots
-
 ### List page
 ![List page](docs/list.png)
 
