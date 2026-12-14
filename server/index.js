@@ -6,8 +6,24 @@ import lookups from "./routes/lookups.js";
 import actor from "./actor.js";
 
 const app = express();
+
 app.use(express.json());
-app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://water-service-management-web.vercel.app",
+];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Origin not allowed by CORS"));
+    },
+  })
+);
 app.use("/api", actor); // SR4: add the actor to the request
 app.use("/api/concerns", concerns);
 app.use("/api", lookups);
@@ -21,14 +37,7 @@ app.use((err, req, res, next) => {
 // Normal server on your laptop; on Vercel the app is exported instead
 if (!process.env.VERCEL) {
   const PORT = process.env.PORT || 3000;
-  app.use(
-  cors({
-    origin: [
-      "http://localhost:5173",
-      "https://water-service-management-web.vercel.app",
-    ],
-  })
-);
+  app.listen(PORT, () => console.log(`API running at http://localhost:${PORT}`));
 }
-export default app;
 
+export default app;
