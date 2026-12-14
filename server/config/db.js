@@ -1,12 +1,16 @@
 import "dotenv/config";
 import pg from "pg";
+import { attachDatabasePool } from "@vercel/functions";
 
 export const pool = new pg.Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: process.env.DATABASE_SSL === "off" ? false : { rejectUnauthorized: false }, // Supabase requires an encrypted connection
-  max: 3, // keep it small on serverless
+  ssl:
+    process.env.DATABASE_SSL === "off"
+      ? false
+      : { rejectUnauthorized: false },
+  max: 1,
 });
 
-pool.query("SELECT NOW()")
-  .then(() => console.log("Supabase database connected successfully!"))
-  .catch((error) => console.error("Database connection failed:", error.message)); 
+if (process.env.VERCEL) {
+  attachDatabasePool(pool);
+}
