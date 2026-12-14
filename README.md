@@ -129,16 +129,16 @@ Example validation error:
 ## Screenshots
 
 ### List page
-![List page](docs/list.jpg)
+![List page](docs/list.png)
 
 ### Form with a validation error
-![Form with a validation error](docs/form-error.jpg)
+![Form with a validation error](docs/form-error.png)
 
 ### View as dropdown
-![View as dropdown](docs/view-as.jpg)
+![View as dropdown](docs/view-as.png)
 
 ### Phone-size view (360 px)
-![Phone-size view](docs/mobile.jpg).
+![Phone-size view](docs/mobile.png).
 
 ## Known limitations
 
