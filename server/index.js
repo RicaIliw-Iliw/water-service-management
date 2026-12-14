@@ -21,7 +21,14 @@ app.use((err, req, res, next) => {
 // Normal server on your laptop; on Vercel the app is exported instead
 if (!process.env.VERCEL) {
   const PORT = process.env.PORT || 3000;
-  app.listen(PORT, () => console.log(`API running at http://localhost:${PORT}`));
+  app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://water-service-management-web.vercel.app",
+    ],
+  })
+);
 }
 export default app;
 
