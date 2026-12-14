@@ -7,7 +7,7 @@ A full-stack CRUD web app for recording and tracking water-service concerns repo
 - **Live app:** https://water-service-management-web.vercel.app
 - **Live API:** https://water-service-management-server.vercel.app/api/concerns
 - **GitHub:** https://github.com/RicaIliw-Iliw/water-service-management
-- **Team and roles:** Add each team member's name and role here.
+- **Team:** De lima, Andrea & Iliw-Iliw, Rica.
 
 ## What the app does
 
