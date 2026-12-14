@@ -16,8 +16,9 @@ async function request(path, options = {}) {
   try { res = await fetch(API + path, { headers: { "Content-Type": "application/json", ...actorHeaders() }, ...options }); }
   catch { throw new ApiError("Cannot reach the server. Please check your connection and try again."); }
   if (res.status === 204) return null;
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ApiError(data.error || "Something went wrong", data.errors || [], res.status);
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new ApiError(data?.error || "Something went wrong", data?.errors || [], res.status);
+  if (data === null) throw new ApiError("The server sent an unexpected reply. Check the API address.");
   return data;
 }
 export const getConcerns = params => request("/concerns?" + new URLSearchParams(Object.entries(params).filter(([, v]) => v)));
